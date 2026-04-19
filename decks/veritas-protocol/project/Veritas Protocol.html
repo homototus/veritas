@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Veritas Protocol — A Vision for Collaborative Fact-Checking</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script type="application/json" id="speaker-notes">
+[
+"Good afternoon. Over the next fifteen minutes I'd like to walk you through a vision and a roadmap for what we call the Veritas Protocol — a proposal for how the next generation of web infrastructure can host fact-checking as a native, distributed function, rather than as a centralized editorial afterthought. I'll cover the problem we see, four technical primitives, the system architecture, expected impact, and an invitation for research collaboration.",
+
+"Here is the abstract in one paragraph. We propose a distributed substrate in which claims, their provenance, and their verification status are recorded on a blockchain-backed ledger maintained by cross-checking validator servers. When a claim is falsified anywhere in the graph, the falsification cascades to all dependent claims across the network. Critically, the protocol does not assume a single universal truth; it supports multiple consensus domains in parallel, letting a statement be true within one epistemic frame and false within another. We expect measurable reductions in AI hallucination rates and in the compute society currently spends re-litigating the same facts.",
+
+"The problem. Over the last three years the supply chain of facts on the open web has effectively collapsed. Generative models now produce content faster than any human review process can keep pace with. When new models are trained on that content, the errors compound. We are watching, in real time, the epistemic substrate that AI systems depend on degrade because it's being polluted by the systems themselves.",
+
+"A few publicly-cited figures to ground this. Depending on the model and task, contemporary LLM hallucination rates in the wild still sit in the range of roughly ten to thirty percent — higher on niche or recent topics. Estimates of AI-generated content as a share of newly-indexed web pages have crossed fifty percent by some measures. Fact-checking organizations report that their backlog of unverified claims grows faster than their capacity to verify. These numbers are directional; the trend is what matters.",
+
+"The cost of this is not just epistemic, it's computational. Every major foundation model today spends a significant share of its inference budget on self-correction, retrieval-augmented grounding, and re-prompting to recover from hallucinations. Users spend tokens re-asking the same questions. Downstream agents chain errors and then spend more compute trying to detect them. We are paying for hallucinations twice: once to generate them and once to clean them up.",
+
+"The reflex is to centralize fact-checking — a trusted institution verifies claims. This approach has three structural problems. It does not scale: institutional review is orders of magnitude slower than generation. It is brittle: a single editorial line becomes a single point of failure and capture. And it assumes a universal truth function — that every claim has one correct answer — which is demonstrably false in domains like policy, culture, historiography, and contested science.",
+
+"Our proposal is a distributed fact-checking substrate built on four primitives: a provenance graph for every claim, a cross-checking network of validators, cascading falsification, and relative truth across named consensus domains. The rest of the deck unpacks each primitive, the architecture that combines them, and the expected impact on AI systems and on the broader information environment.",
+
+"Primitive one: the claim provenance graph. Every claim on the network is a node with a cryptographic identity. Each node links to the sources it was derived from, the evidence cited, the method of derivation, and the validators who have inspected it. Provenance is not a footnote — it's the primary data structure. A claim without a traceable lineage cannot participate in the network.",
+
+"Primitive two: the cross-checking validator network. Validators are independent nodes — operated by universities, libraries, newsrooms, research groups — that stake reputation on claims they verify. Each claim is examined by multiple validators; their judgments are recorded on-chain. Validators also check each other: a validator whose judgments diverge systematically from consensus within a given domain loses standing in that domain. No single validator, and no single coalition, can dictate truth.",
+
+"Primitive three: cascading falsification. When a claim is falsified — when new evidence, a successful dispute, or a retracted source overturns it — the change propagates to every downstream claim that depended on it. Dependents are re-evaluated automatically. Notifications are pushed to every client and every AI system that had cached the original. This is how we get the speed of generation matched by the speed of correction.",
+
+"Primitive four, and the one that most distinguishes this proposal: relative truth. The protocol recognizes that multiple consensus domains exist in parallel. A scientific consensus, a legal consensus, a regional cultural consensus, a religious tradition — each can be a named epistemic frame. A claim carries a truth value within each frame it participates in. The same statement can be verified-true in one domain and falsified in another, and the network records both without collapsing them.",
+
+"The system architecture at a glance. At the base layer: a blockchain ledger of claims, sources, and judgments. Above it: the validator network, organized into consensus domains. Above that: a client layer — browsers, AI agents, research tools — that query the network for the truth status of any claim they encounter, scoped to the domain they care about. Every layer is open; every transition is auditable.",
+
+"The state of the network at any moment is not a single truth vector but a multidimensional truth tensor. Each claim has coordinates: its status in each consensus domain, its provenance depth, its validator coverage, its dispute history. This tensor is the public good the protocol produces. Anyone — a journalist, a policy analyst, an AI system — can query it and get back a structured, honest picture of where a claim stands and according to whom.",
+
+"A worked example. Consider a contested historical claim — say, the causal weighting of a specific event in a twentieth-century conflict. The scientific-historiography domain may record it as partially-supported with specific caveats. A regional national-memory domain may record it as settled. A revisionist-academic domain may record it as disputed. The protocol surfaces all three with their provenance. The user — or the AI — chooses which domain to reason within, and knows exactly what they're choosing.",
+
+"For AI systems, integration is straightforward. Before an answer is emitted, the model queries the protocol for the truth status of the claims it is about to make, in the consensus domain the user has specified. Claims that are unsupported or falsified are flagged or suppressed. Claims that are contested surface the disagreement honestly. The integration surface is a small number of API calls; the payoff is dramatic.",
+
+"Expected impact on AI systems. We project — and these are projections, not promises — meaningful reductions in hallucination rates, because the model no longer has to decide what is true based on its training distribution alone. We project reductions in token consumption per user interaction, because fewer self-corrections and fewer re-prompts are needed. And we project lower inference costs for retrieval-augmented systems, because the retrieval target is structured, not free-form.",
+
+"Expected impact on the epistemic infrastructure of the web. Society currently spends enormous effort — human and computational — maintaining parallel, incompatible fact-checking operations. A shared substrate consolidates that effort. It also gives citizens and policy-makers something they currently lack: a structured, explicit map of the meta-consensus — the pattern of agreements and disagreements across domains. That map is, itself, a civic good.",
+
+"We are honest about the open research questions. How exactly should validator reputation be weighted and slashed? How do we prevent consensus-domain gerrymandering — bad actors spinning up sham domains to launder claims? How do we handle privacy-sensitive claims? How do we bridge to existing fact-checking institutions without subsuming them? These are real questions and we want to work on them with you.",
+
+"Our roadmap. Phase one, over the next twelve months: a research consortium, a formal specification of the four primitives, and a testnet with a small set of partner validators. Phase two, year two: a public beta of the validator network, integrations with one or two AI systems, and the first published audits. Phase three, year three and beyond: open governance, expansion of consensus domains, and a sustainable operating model.",
+
+"That brings me to why I'm here. We are looking for research partners — universities, standards bodies, libraries, newsrooms, AI labs, policy institutes — to help us formalize the protocol, run the first testnet, and audit the work in the open. If any of what I've described resonates with your own research agenda, I would very much like to talk. Thank you."
+]
+</script>
+
+<style>
+  html, body { margin: 0; padding: 0; background: #0a0a0a; }
+  body { font-family: 'Inter', system-ui, sans-serif; }
+</style>
+
+<script src="deck-stage.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<script>
+// Tweak state — palette + layout variant
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "palette": "ink",
+  "layout": "editorial",
+  "projectName": "Veritas Protocol"
+}/*EDITMODE-END*/;
+window.__TWEAKS__ = { ...TWEAK_DEFAULTS };
+try {
+  const saved = localStorage.getItem('veritas-tweaks');
+  if (saved) window.__TWEAKS__ = { ...window.__TWEAKS__, ...JSON.parse(saved) };
+} catch(e){}
+</script>
+
+<deck-stage width="1920" height="1080" id="stage"></deck-stage>
+
+<script type="text/babel" src="slides.jsx"></script>
+<script type="text/babel" src="diagrams.jsx"></script>
+<script type="text/babel" src="components-slides.jsx"></script>
+<script type="text/babel" src="priorart-slides.jsx"></script>
+<script type="text/babel" src="content.jsx"></script>
+<script type="text/babel" src="mount.jsx"></script>
+
+</body>
+</html>
